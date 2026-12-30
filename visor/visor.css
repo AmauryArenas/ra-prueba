@@ -1,0 +1,64 @@
+/* Lo que ve el público en su celular. Fondo oscuro neutro: el color lo pone la obra. */
+:root { --negro: #0d0d0f; --papel: #f6f5f3; --gris: #a5a4ab; --accent: #ff7fab; --accent-ink: #1c0a12; --lado: max(20px, env(safe-area-inset-left)); color-scheme: dark; }
+body { background: var(--negro); color: var(--papel); font: 400 16px/1.45 Outfit, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, p { margin: 0; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 27px; background: var(--papel); color: #17171a; font-weight: 600; font-size: 17px; }
+.boton .a { fill: #c4245f; }
+.boton .svg-i { width: 22px; height: 22px; }
+.boton:active { transform: scale(.98); }
+.texto { min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--papel); text-decoration: underline; text-decoration-color: #6b6a72; text-underline-offset: 5px; }
+.redondo { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(13,13,15,.66); color: var(--papel); flex: none; }
+.redondo .svg-i { width: 21px; height: 21px; }
+
+/* inicio: la propia obra enseña qué hacer */
+.inicio { min-height: 100dvh; max-width: 520px; margin: 0 auto; display: grid; grid-template-rows: auto minmax(220px, 1fr) auto; padding: max(18px, env(safe-area-inset-top)) var(--lado) max(14px, env(safe-area-inset-bottom)); }
+.inicio .logo { height: 74px; width: auto; justify-self: start; }
+.demo { display: grid; place-items: center; min-height: 0; padding: 18px 0 22px; container-type: size; }
+.cuadro { position: relative; aspect-ratio: var(--r); width: min(86cqw, calc(94cqh * var(--r))); }
+.cuadro > img, .cuadro > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.cuadro > :is(video, ra-video, .limpia) { opacity: 0; transition: opacity .35s; }
+.cuadro.viva > :is(video, ra-video, .limpia) { opacity: 1; }
+ra-video { position: absolute; display: block; pointer-events: none; } ra-video canvas { width: 100%; height: 100%; display: block; }
+.demo { overflow: visible; } .cuadro.viva { z-index: 1; }
+.mira { position: absolute; inset: -30px -26px; transition: inset .5s cubic-bezier(.2,.9,.25,1); pointer-events: none; }
+.cuadro.fija .mira, .cuadro.viva .mira { inset: -9px; }
+.mira i { position: absolute; width: 26px; height: 26px; border: 3px solid var(--papel); transition: border-color .3s; }
+.mira i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.mira i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.mira i:nth-child(3) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.mira i:nth-child(4) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.cuadro.viva .mira i { border-color: var(--accent); }
+.inicio h1 { font-weight: 600; font-size: clamp(30px, 9vw, 40px); line-height: 1.06; text-wrap: balance; }
+.inicio p { color: #cfced4; margin: 10px 0 20px; max-width: 34ch; }
+.inicio .acciones { display: grid; gap: 4px; }
+.aviso { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 30px; max-width: 440px; margin: 0 auto; }
+.aviso h1 { font-size: 26px; font-weight: 600; line-height: 1.15; } .aviso p { color: #cfced4; }
+
+/* cámara */
+.camara { position: fixed; inset: 0; overflow: hidden; background: #000; }
+.camara .arriba { position: absolute; z-index: 2; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: max(14px, env(safe-area-inset-top)) 14px 0; }
+.camara .guia { background: rgba(13,13,15,.66); border-radius: 23px; min-height: 46px; display: flex; align-items: center; padding: 6px 18px; text-align: center; line-height: 1.2; }
+.camara .centro { position: absolute; inset: 78px 0 224px; display: grid; place-items: center; container-type: size; }
+.camara .cuadro { width: min(74cqw, calc(88cqh * var(--r))); transition: width .3s; }
+.abajo { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+.ficha { margin: 0 14px max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; background: rgba(13,13,15,.8); border-radius: 14px; padding: 11px 11px 11px 18px; }
+.ficha div { flex: 1; min-width: 0; } .ficha h2 { font-size: 18px; font-weight: 600; line-height: 1.2; } .ficha p { color: #cfced4; font-size: 14px; }
+.ficha .redondo { background: #2b2b30; }
+.fuente { position: fixed !important; left: 0; top: 0; width: 2px !important; height: 2px !important; opacity: 0 !important; pointer-events: none; }
+#vista { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.medir { position: absolute; left: 14px; top: 76px; margin: 0; padding: 4px 10px; border-radius: 8px; background: rgba(13,13,15,.8); font-size: 13px; }
+
+/* todas las obras, sin cámara */
+.sala { max-width: 620px; margin: 0 auto; padding: 0 var(--lado) 60px; }
+.sala header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 0 12px; background: var(--negro); }
+.sala header h1 { font-size: 20px; font-weight: 600; flex: 1; }
+.sala header .redondo { background: #232327; }
+.sala article { padding: 22px 0 26px; }
+.sala .cuadro { width: min(100%, calc(74dvh * var(--r))); margin: 0 auto 14px; }
+.sala article h2 { font-size: 19px; font-weight: 600; } .sala article p { color: var(--gris); font-size: 15px; }
+@media (min-width: 900px) {
+  .inicio { max-width: 1080px; grid-template: "logo demo" auto "txt demo" 1fr / 1fr 1fr; column-gap: 60px; padding: 40px; }
+  .inicio .logo { grid-area: logo; } .inicio .demo { grid-area: demo; } .inicio .txt { grid-area: txt; align-self: center; }
+  .inicio h1 { font-size: 52px; } .inicio .acciones { justify-items: start; }
+  .inicio .texto { padding: 0 2px; }
+}

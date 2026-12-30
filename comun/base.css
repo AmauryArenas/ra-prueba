@@ -1,0 +1,34 @@
+/* Base compartida. Misma familia visual que los Studios: islas redondeadas, sombras suaves, un solo acento. */
+@font-face { font-family: Outfit; font-weight: 400; src: url(fuentes/Outfit-Regular.ttf); font-display: swap; }
+@font-face { font-family: Outfit; font-weight: 500; src: url(fuentes/Outfit-500.ttf); font-display: swap; }
+@font-face { font-family: Outfit; font-weight: 600; src: url(fuentes/Outfit-600.ttf); font-display: swap; }
+:root {
+  --loseta: #cf2c6c; --accent: #c4245f; --accent-ink: #fff; --accent-soft: #fbe0ea;
+  --bg: #f4f4f7; --island: #fff; --island-2: #f7f7fa; --border: #e6e6ec; --muro: #ececf1;
+  --text: #1b1b1f; --muted: #666671; --faint: #a9a9b4; --hover: #fdf0f5;
+  --danger: #c92a2a; --ok: #23803a; --warn: #a65d00; --campo: #f0f1f5; --campo-h: #e7e8ee; --riel: #d9dae2;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 18px rgba(0,0,0,.06);
+  --shadow-pop: 0 2px 6px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.18);
+  --radius: 12px; --radius-s: 8px; --gap: 8px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --accent: #ff7fab; --accent-ink: #1c0a12; --accent-soft: #52263a;
+  --bg: #121212; --island: #232329; --island-2: #1c1c21; --border: #31303b; --muro: #18181c;
+  --text: #e3e3e8; --muted: #a0a0ac; --faint: #62626d; --hover: #33272e;
+  --danger: #ff8787; --ok: #69db7c; --warn: #ffb454; --campo: #2f2f38; --campo-h: #393943; --riel: #484852;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 18px rgba(0,0,0,.25);
+  --shadow-pop: 0 2px 6px rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.svg-i { width: 18px; height: 18px; display: block; flex: none; }
+.svg-i .a { fill: var(--accent); stroke: none; }
+.svg-i .al { stroke: var(--accent); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
